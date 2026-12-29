@@ -4,7 +4,7 @@
  * What is built in. Everything is but the role switch, Secure Connections, AAC, browsing and cover art, unless a switch here says otherwise: with
  * ESP-IDF in menuconfig ("BareTooth" > "Features"; the component's CMakeLists.txt turns CONFIG_SOFTBR_... into these), with PlatformIO as
  * -DSOFTBR_WITH_...=0 or 1 in build_flags. A function of the public API whose feature is off does not exist: a program
- * that calls it does not link. What each switch saves is in the component's README.
+ * that calls it does not link. What each switch saves is in docs/options.md.
  */
 #pragma once
 

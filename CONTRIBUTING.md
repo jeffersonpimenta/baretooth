@@ -2,22 +2,8 @@
 
 ## Running the tests
 
-Run all host test suites (C/C++ with ASan and UBSan, plus the Python sniffer tests, which need `numpy`):
-
-```sh
-make -C host test
-components/softbr_a2dp/test/run.sh
-components/softbr_a2dp/test/sink/run.sh
-components/softbr_a2dp/test/voice/run.sh
-components/softbr_a2dp/third_party/softbr/br_ll/test/run.sh
-components/softbr_a2dp/third_party/softbr/br_ll/sim/run.sh
-components/softbr_a2dp/third_party/softbr/p4_bt_classic/test/host/run.sh
-components/softbr_a2dp/third_party/softbr/c6/test/run.sh
-examples/web_player/test/run.sh
-python3 tools/test_br_sniff.py
-```
-
-The web page has its own tests ([web/README.md](web/README.md#test-it)).
+[docs/testing.md](docs/testing.md) lists the tests that run on your computer, without a board. Please run them before you send
+a change. The web page has its own tests ([docs/web-player.md](docs/web-player.md#test-it)).
 
 Build the affected examples against ESP-IDF v5.5.5 with `examples/<name>/build.sh esp32c3|esp32s3|esp32c6`. Fix any
 compiler warning in this repository's files. After an ESP32-C6 build, verify the controller hook with

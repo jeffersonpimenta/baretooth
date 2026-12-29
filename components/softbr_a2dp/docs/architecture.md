@@ -31,9 +31,11 @@ in [`UPSTREAM.txt`](../third_party/softbr/UPSTREAM.txt).
   crash. `-Wl,--wrap=esp_panic_handler` records panic details and `shim/cis_c6_shim.c` keeps a 32-entry trace ring in
   RAM for a debugger. Details: [`port/esp32c6/PORT.md`](../port/esp32c6/PORT.md).
 - **ESP32-C3 and ESP32-S3 (`port/rwbt`)**: targets the RivieraWaves BLE controller (`libbtdm_app.a` and ROM).
-  `br_c3_radio.c` submits TX and RX items through the controller's arbiter using Exchange Memory control structures and
-  ROM function tables, holding up to `CONFIG_SOFTBR_RW_POOL_PAIRS` (default 2, range 1..3) pairs in flight.
-  `softbr_port_rw.c` runs the engine in a dedicated FreeRTOS task (`softbr_rw`) that polls every 1 ms. Details:
+  `br_c3_radio.c` submits TX items (BLE connection format 2) and RX items (DTM RX test format 29) through the controller's
+  arbiter using Exchange Memory control structures and ROM function tables, and counts baseband errors instead of
+  asserting. It holds up to `CONFIG_SOFTBR_RW_POOL_PAIRS` (default 2, range 1..3) pairs in flight.
+  `softbr_port_rw.c` runs the engine in a dedicated FreeRTOS task (`softbr_rw`) that drains an H2C queue and
+  polls every 1 ms. Details:
   [`docs/c3-baseband-re.md`](../../../docs/c3-baseband-re.md) and
   [`docs/s3-rwbt-map.md`](../../../docs/s3-rwbt-map.md).
 
@@ -46,8 +48,8 @@ in [`UPSTREAM.txt`](../third_party/softbr/UPSTREAM.txt).
   (peripheral, enabled with `*_set_scan`). Peripheral-role support, 3-slot reception and role switch (built in, off by
   default with `BTC_ROLE_SWITCH=0`) are documented per chip in
   [`docs/peripheral-role.md`](../../../docs/peripheral-role.md).
-- **One role per boot**: the application selects A2DP source (`softbr_a2dp_init`), A2DP sink (`softbr_a2dp_sink_init`)
-  or voice (`softbr_voice_init`). Calling a second role's init returns `ESP_ERR_INVALID_STATE`. Kconfig options
+- **Source or sink until the board restarts**: the application selects A2DP source (`softbr_a2dp_init`) or A2DP sink
+  (`softbr_a2dp_sink_init`); voice (`softbr_voice_init`) works alone or after either of them. Kconfig options
   `CONFIG_SOFTBR_A2DP_SINK` and `CONFIG_SOFTBR_VOICE` (`Kconfig`) exclude unused sink or voice code from the build.
 - **Audio paths**:
   - **A2DP source**: `softbr_a2dp_write` resamples PCM into an internal ring (`BTC_PCM_RING_FRAMES`, default 8192

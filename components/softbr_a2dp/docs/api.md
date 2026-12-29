@@ -435,7 +435,7 @@ Asks a person before a new device pairs, for sources, sinks and calls alike. Nee
 - `DONE` comes once for every question, with `ok` when the device is paired: clear the display.
 - `softbr_a2dp_answer_pairing` returns `ESP_ERR_INVALID_STATE` when that question is over, so a yes that comes late never counts for the next one. `softbr_a2dp_set_pairing` returns `ESP_ERR_INVALID_ARG` for a mode other than `AUTO` without a callback.
 
-Only a number, compared or typed, shows that nobody sits between the two devices; see [SECURITY.md](../../../SECURITY.md).
+Only a number, compared or typed, shows that nobody sits between the two devices; see [Security in detail](../../../docs/security.md#pairing).
 
 ### `softbr_a2dp_oob_create`, `softbr_a2dp_oob_accept`
 

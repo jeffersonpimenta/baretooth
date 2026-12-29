@@ -24,7 +24,7 @@
  * (softbr_a2dp_init) or a sink (softbr_a2dp_sink_init) for a boot; the bonds and softbr_a2dp_diag_text below work in
  * both roles. Calls on the same link, as a phone has them: softbr_voice_init after softbr_a2dp_init (softbr_voice.h).
  *
- * "Needs SOFTBR_..." at a function names the menuconfig option it is built with (README, "Features"); without that
+ * "Needs SOFTBR_..." at a function names the menuconfig option it is built with (docs/options.md); without that
  * option an application that calls it does not link. All but the bonds, pairing, Sniff mode and
  * softbr_a2dp_diag_text need SOFTBR_A2DP_SOURCE.
  */

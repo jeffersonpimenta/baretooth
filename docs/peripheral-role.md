@@ -331,7 +331,7 @@ changed:
    (46 391 times in f1c1; the start callback, later, did it before). The look is armed from the start callback when the
    buffer showed up only then. A look that gives up leaves the reception to the RX interrupt by design.
 7. The RX and end interrupts both handed every reception to the port: counts doubled (above). Once now.
-8. The README quoted rc3 while rc4 lost 258 packets: this section and the README give the runs of the final code.
+8. The README quoted rc3 while rc4 lost 258 packets: this section and [status.md](status.md) give the runs of the final code.
 
 Answer timing: not measured again. The attempt with a streaming central in its measurement mode (`-DA2DP_TONE_DENSE=1`:
 POLLs every 4 slots, AFH on 20 channels, DH3s of 168 bytes, run f1t) caught only 2 packet/answer pairs (+0.09 us on

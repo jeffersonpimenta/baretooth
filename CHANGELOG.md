@@ -7,33 +7,37 @@ Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses semantic 
 ## [Unreleased]
 
 ### Added
-- **A music player in the browser**: a [web page](web/README.md) installs the new `examples/web_player` on an ESP32-C3,
-  S3 or C6 and plays music files from the computer on Bluetooth headphones. CI builds and tests it, and can publish it
-  as one file to download and on GitHub Pages.
-- **A profiler** for the ESP32-C3 and C6: a build with `CONFIG_SOFTBR_PROFILER=y` prints samples of what the processor is
-  doing, and `tools/profile.py` turns them into shares by part of the library, task, function or source line, and
-  compares two builds ([README](README.md#profiling-a-board)).
+- **A music player in the browser**: a [web page](https://pcider.github.io/baretooth/) installs a player on an ESP32-C3, S3
+  or C6 and plays music files from your computer on Bluetooth headphones ([how to use it](web/README.md)).
+- **A profiler** for the ESP32-C3 and C6 (`CONFIG_SOFTBR_PROFILER`, `tools/profile.py`). It shows which parts of the
+  library, which functions and which source lines take the processor's time, and compares two builds
+  ([docs/testing.md](docs/testing.md#profiling-a-board)).
 
 ### Changed
-- **Less processor load**, most of it because a packet's key stream is only made once the packet comes. Between an
-  ESP32-C3 and an ESP32-C6 the load of a C6 that receives music fell from 58 to 33 %, of a C3 that receives it from 58 to
-  46 %, of a C3 that sends it from 35 to 30 % and of a C6 that sends it from 30 to 23 %. A C6 in a call went from 68 to
-  57 %. The details are entries 70 and 78 to 80 of [docs/optimisations.md](docs/optimisations.md).
-- An ESP32-C6 keeps the code of its radio path in RAM too (`BR_HOT_IN_IRAM`, 5.5 KB, off with the low memory setting).
-  With the standard setting the library takes 6.5 KB more RAM on a C6 than in 0.3.0 and 1.6 KB more on a C3; with the low
-  one 1.2 KB more on a C6 and as much as before on a C3.
-- **Packet coding, hopping, encryption and saved pairings are written anew** from the Bluetooth specification. Packets
-  look the same on the air and saved pairings stay valid. On an ESP32-C3 a full music packet to be sent takes 20 %
-  fewer processor cycles with its encryption, which costs as much as before, and 72 % fewer without. The rewritten files are
-  listed in [UPSTREAM.txt](components/softbr_a2dp/third_party/softbr/UPSTREAM.txt).
+- **Less work for the processor**, so more of it is free for your program:
+
+  | | Load before | now |
+  |---|---|---|
+  | ESP32-C6 receives music | 58 % | 33 % |
+  | ESP32-C3 receives music | 58 % | 46 % |
+  | ESP32-C3 sends music | 35 % | 30 % |
+  | ESP32-C6 sends music | 30 % | 23 % |
+  | ESP32-C6 in a call | 68 % | 57 % |
+
+  Measured between a C3 and a C6. [docs/optimisations.md](docs/optimisations.md) has the details in entries 70 and 78 to 80.
+- With the standard memory setting the library takes 6.5 KB more RAM on an ESP32-C6 than 0.3.0 and 1.6 KB more on a C3.
+  With the low setting it is 1.2 KB more on a C6 and as much as before on a C3.
+- **Packet coding, hopping, encryption and saved pairings are written anew** from the Bluetooth specification. Other
+  devices notice no difference, and saved pairings stay valid. The files are listed in
+  [UPSTREAM.txt](components/softbr_a2dp/third_party/softbr/UPSTREAM.txt).
+- **The documents are shorter and plainer.** Technical detail moved from the READMEs to [docs](docs/README.md).
 
 ### Removed
 - `BR_CONST_TABLES`: the tables it moved to flash no longer exist. A build that still sets it works as without it.
 
 ### Fixed
-- An ESP32-C3 or S3 that receives music missed the other board's next packet whenever its radio refused to listen right
-  after its own answer, so that packet had to come twice. An ESP32-C6 now sends to a C3 at 289 kbit/s, 240 before (with
-  the standard memory setting).
+- **Better sound from an ESP32-C6 to a C3 or S3**: 289 kbit/s instead of 240 with the standard memory setting. The receiving
+  board missed some packets right after its own answers, and they had to be sent again.
 - Encryption with a key shorter than 16 bytes used a wrong key, so a link to a device that insists on one failed.
 - In Sniff mode with short meetings, as Android asks for them, everything this board sent after its first packet (keys,
   volume) got stuck until Sniff mode ended. New in 0.3.0.
@@ -42,7 +46,7 @@ Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses semantic 
 
 ### Added
 - **Features can be left out to save flash**: options under "BareTooth" > "Features", or `SOFTBR_WITH_...` macros
-  with PlatformIO. What each one saves is in the [component's README](components/softbr_a2dp/README.md#features).
+  with PlatformIO. What each one saves is in [options.md](components/softbr_a2dp/docs/options.md#features).
 - **Memory sizes** standard, low or custom, with what each one trades.
 - **Buffered sound can be kept encoded**, which takes a sixth of the memory (`BTC_MEDIA_AHEAD_MS`, off by default). The
   application can then go longer between two writes with a smaller buffer. The low memory setting uses it: 7 KB less

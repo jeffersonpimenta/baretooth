@@ -872,7 +872,7 @@ esp_err_t softbr_a2dp_forget_all(void)
 }
 
 #if SOFTBR_WITH_DIAG
-/* What the library's tasks have never used of their stacks: to set their sizes by (README "Memory") */
+/* What the library's tasks have never used of their stacks: to set their sizes by (docs/options.md, "Memory") */
 static size_t memory_text(char *out, size_t size)
 {
     static const char *const names[] = { "btc_evt", "btc_sbc", "softbr_rw", "br_host", "softbr_a2dp", "sbr_store",

@@ -498,9 +498,9 @@ Evidence tags used throughout:
 - **Chips**: C3, S3
 - **Origin**: local change
 - **Problem**: At the ESP-IDF default `CONFIG_FREERTOS_HZ=100` (10 ms tick), `pdMS_TO_TICKS(2..4)` evaluated to `0`, causing immediate element reuse and abort races in the C3/S3 radio port.
-- **What was done**: Set `CONFIG_FREERTOS_HZ=1000` in all example `sdkconfig.defaults` and documented it as a requirement in `components/softbr_a2dp/README.md`.
+- **What was done**: Set `CONFIG_FREERTOS_HZ=1000` in all example `sdkconfig.defaults` and documented it as a requirement in `components/softbr_a2dp/docs/integration.md`.
 - **Evidence**: **hardware measured**; C3 (2026-12-05) moved from immediate reuse/abort failures at 100 Hz to 20/20 TX and 20/20 RX with 0 errors at 1000 Hz.
-- **Where**: `examples/a2dp_tone/sdkconfig.defaults`, `examples/a2dp_wav/sdkconfig.defaults`, `docs/c3-baseband-re.md`, `components/softbr_a2dp/README.md`
+- **Where**: `examples/a2dp_tone/sdkconfig.defaults`, `examples/a2dp_wav/sdkconfig.defaults`, `docs/c3-baseband-re.md`, `components/softbr_a2dp/docs/integration.md`
 - **Status**: in use
 
 ### 34. S3 dual-core pinning of engine task and gptimer ISR to the BT controller core

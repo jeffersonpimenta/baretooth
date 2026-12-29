@@ -11,7 +11,7 @@ menu "BareTooth"
             bool "A2DP source: play to headphones and speakers (softbr_a2dp.h)"
             default y
             help
-                What each option here saves is in the component's README. The functions of an option that is off do not
+                What each option here saves is in docs/options.md. The functions of an option that is off do not
                 exist: an application that calls one does not link.
 
         config SOFTBR_A2DP_SINK
@@ -240,7 +240,7 @@ menu "BareTooth"
             prompt "Buffers and stacks"
             default SOFTBR_MEMORY_STANDARD
             help
-                What the sizes trade is with each of them under "Custom" and in the component's README. The line "stack
+                What the sizes trade is with each of them under "Custom" and in docs/options.md. The line "stack
                 never used" of softbr_a2dp_diag_text shows what the tasks need in your application.
 
             config SOFTBR_MEMORY_STANDARD

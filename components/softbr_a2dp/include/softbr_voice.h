@@ -28,7 +28,7 @@
  *     SOFTBR_A2DP_SINK_CONFIGURING).
  *   - device_name, legacy_pin and store_bonds are those of the first init.
  *
- * Needs the menuconfig option SOFTBR_VOICE; "Needs SOFTBR_..." at a function names a further one (README, "Features").
+ * Needs the menuconfig option SOFTBR_VOICE; "Needs SOFTBR_..." at a function names a further one (docs/options.md).
  * Without it an application that calls the function does not link.
  *
  * Voice on the ESP32-C3 and S3 needs them to be the central: they page (connect). When a phone or gateway connects to

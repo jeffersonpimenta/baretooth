@@ -3,10 +3,8 @@
 The board as a Bluetooth speaker: a phone, a computer or another board streams to it, and it plays on an I2S DAC or
 sends the sound to a computer over USB.
 
-Run on hardware between boards (ESP32-C3 and ESP32-C6, both roles, with PCM checked over USB; I2S output has also run
-on the C6). It has not yet been tested with a phone or computer as the source, nor as a peripheral on the ESP32-S3;
-[`docs/peripheral-role.md`](../../docs/peripheral-role.md) has the state of each chip. The board also opens a link
-itself at start by paging the source it used last, or one whose address it was built with.
+It has played music from one board to another (an ESP32-C3 and an ESP32-C6, both ways). No phone or computer has been tried
+yet, and on the ESP32-S3 it has only been built ([docs/status.md](../../docs/status.md)).
 
 ## Build
 
@@ -14,7 +12,7 @@ itself at start by paging the source it used last, or one whose address it was b
 examples/a2dp_sink/build.sh esp32c3|esp32s3|esp32c6 [usb] [AA:BB:CC:DD:EE:FF]
 ```
 
-The address is a source to page first; without one it pages the source it used last. For a first pairing, open the
+At start, the board calls the source it used last, or the one whose address you built it with. For a first pairing, open the
 phone's Bluetooth settings: that makes it ready to pair.
 
 ## I2S output (the default)

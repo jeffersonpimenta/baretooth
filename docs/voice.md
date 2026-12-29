@@ -417,7 +417,7 @@ each time) the gateway's audio ended at most 0.18 s after the other side's, 3.4 
   service level connection). The status has where the ACL went next to voice, the tests' counters and LMP's fallbacks.
 - Radio ports: EV3 receptions (`docs/hardware-hacks.md` 87); the C3/S3 central gives the ACL whole instances (88);
   the C6 peripheral retries an instance when its radio has no slot free yet (89).
-- Example: `examples/voice_bench` (a tone each way, fitted in 20 ms blocks; see its README).
+- Example: `examples/voice_bench` (a tone each way, fitted in 20 ms blocks; see [voice-bench.md](voice-bench.md)).
 
 ## Hardware
 

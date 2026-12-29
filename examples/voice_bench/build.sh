@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Additional permission under AGPL section 7: see ADDITIONAL-PERMISSION.md
 # builds the example for one chip with ESP-IDF v5.5.5 into build-<target>, or build-<target>-ag for the Audio Gateway
-# usage: build.sh esp32c3|esp32s3|esp32c6 [ag] [AA:BB:CC:DD:EE:FF to page first]; more options (README) in
+# usage: build.sh esp32c3|esp32s3|esp32c6 [ag] [AA:BB:CC:DD:EE:FF to page first]; more options (docs/voice-bench.md) in
 # VOICE_BENCH_OPTS, e.g. VOICE_BENCH_OPTS="-DVOICE_BENCH_WB=0 -DVOICE_BENCH_SCO=1"
 # uses the ESP-IDF environment already exported (idf.py on PATH), else activates v5.5.5 as installed by the ESP-IDF Installation Manager
 set -e
