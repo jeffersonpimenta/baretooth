@@ -503,8 +503,8 @@ static void sl_answer_late(br_engine_t *e, bool inquiry, uint32_t id_us)
 
 /* ==== Page response: the central's FHS and our acknowledgement ==== */
 
-/* Local change, role switch (br_engine.c): the new central's FHS comes in its own slots, the slot offset after the old
- * central slots (ours) from the instant on, on our old channel and access code; the ID answers it as in a page. */
+/* Local change, role switch (br_engine.c): the new central's FHS comes in the old central slots (ours) from the instant on, on
+ * our old channel and access code; the ID answers it as in a page. The new central's slots are the slot offset after them. */
 #define SL_RS_WIN_US 50u
 
 static void sl_rs_fhs_arm(br_engine_t *e)
@@ -589,7 +589,8 @@ static void sl_rs_fhs_done(br_engine_t *e, const br_radio_rx_ind_t *ind)
 	e->peer_dac_sw = br_syncword_from_lap(fhs.lap);
 	e->lt_addr     = fhs.lt_addr;
 	s->pclk            = (fhs.clk27_2 << 2) & CLK_MASK;
-	s->pclk_us         = ind->rx_timestamp_us;
+	/* its clock at the FHS; that pair of slots began this long before, unless its slots and ours are the same */
+	s->pclk_us         = ind->rx_timestamp_us - (e->rs.offset_us ? BR_TWO_SLOTS_US - e->rs.offset_us : 0u);
 	s->sync_us         = br_i_now(e);
 	s->next_clk        = (s->pclk + 4u) & CLK_MASK;
 	s->new_conn_end_us = s->sync_us + BR_RS_TIMEOUT_US;

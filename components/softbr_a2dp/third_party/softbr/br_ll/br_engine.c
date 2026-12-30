@@ -1407,7 +1407,7 @@ void br_rs_begin(br_engine_t *e)
 		br_i_schedule_next_step(e);
 	} else {
 		const uint32_t t_b = clk_to_us(e, r->instant);
-		r->t0_us = t_b + r->offset_us;
+		r->t0_us = t_b; /* local change: the FHS comes in our own slot */
 		r->end_us = t_b + BR_RS_TIMEOUT_US;
 		e->sl.st  = SL_WAIT_FHS;
 		e->sl.x.armed = false;
