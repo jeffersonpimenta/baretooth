@@ -256,7 +256,6 @@ typedef struct btc_lmp {
     bool    peer_role_switch;     /* the peer's features: role switch */
     bool    setup_ok;
     uint8_t sw_state;             /* BTC_SW_* */
-    bool    test_due;             /* local change: a pairing the peer began is done: it waits for our LMP_au_rand after its own */
     bool    hc_held;              /* local change: LMP_host_connection_req waits for the role switch we asked for */
     uint8_t hc_tid, hc_ticks;
     uint8_t sw_tries;             /* our requests on this link */

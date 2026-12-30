@@ -1676,7 +1676,6 @@ static void answer_dhkey_check(btc_lmp_t *lmp, uint8_t tid)
 {
     lmp->dhkey_held = false;
     tx_accepted(lmp, LMP_DHKEY_CHECK, tid);
-    lmp->test_due = true; /* local change */
     send_dhkey_check(lmp);
 }
 
@@ -1848,12 +1847,11 @@ static void on_au_rand(btc_lmp_t *lmp, const uint8_t rand[16], uint8_t tid)
     res[0] = (uint8_t)((LMP_SRES << 1) | tid);
     memcpy(&res[1], sres, 4u);
     tx_pdu(lmp, res, 5u);
-    /* local change: the peer opened the link and has tested the key; after a pairing it now waits for our test, in either role
-     * (an iPhone and an Android phone gave up after 30 s). As the central encryption follows from there. */
-    if (lmp->peer_opened && (!is_periph(lmp) || lmp->test_due) && lmp->goal == BTC_LMP_GOAL_CONNECT && !lmp->setup_finished &&
+    /* local change: the peer opened the link, we have become its central and it has tested the key: now it waits for our test
+     * (an iPhone gave up after 30 s), and encryption follows from there */
+    if (lmp->peer_opened && !is_periph(lmp) && lmp->goal == BTC_LMP_GOAL_CONNECT && !lmp->setup_finished &&
         !lmp->authenticated && !lmp->waiting_sres && !lmp->enc_started) {
         lmp->auth_started = true;
-        lmp->test_due     = false;
         start_au_rand_challenge(lmp);
     }
 }
